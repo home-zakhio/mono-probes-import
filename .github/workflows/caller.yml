@@ -1,0 +1,16 @@
+on: workflow_dispatch
+jobs:
+  one:
+    uses: ./.github/workflows/lib.yml
+    with: {v: x}
+  deep:
+    uses: ./.github/workflows/nested.yml
+  legs:
+    strategy: {matrix: {k: [p, q]}}
+    uses: ./.github/workflows/lib.yml
+    with: {v: "${{ matrix.k }}"}
+  after:
+    needs: [one, legs]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "legs=${{ needs.legs.outputs.out }} one=${{ needs.one.outputs.out }}"
