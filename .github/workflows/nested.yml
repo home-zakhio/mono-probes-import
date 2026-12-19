@@ -1,0 +1,5 @@
+on: workflow_call
+jobs:
+  inner:
+    uses: ./.github/workflows/lib.yml
+    with: {v: n}
