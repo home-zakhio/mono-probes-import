@@ -1,7 +1,7 @@
 on:
   workflow_call:
     inputs:
-      v: {type: string, required: true}
+      v: {type: string, required: true
     outputs:
       out: {value: "${{ jobs.a.outputs.o }}"}
 jobs:
